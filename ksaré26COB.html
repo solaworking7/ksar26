@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حملة التبرعات لفيضانات القصر الكبير</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #57cc99;
+            --accent-color: #ff9a3c;
+            --dark-color: #086972;
+            --light-color: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* التصميم العام */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* الهيدر */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-left: 10px;
+            color: var(--accent-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-right: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-color);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* الهيرو */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1589652043056-ba1a2c4830a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 154, 60, 0.4);
+        }
+        
+        .cta-button:hover {
+            background-color: #ff7b00;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 154, 60, 0.6);
+        }
+        
+        /* عداد التبرعات */
+        .donation-counter {
+            background-color: white;
+            padding: 3rem 0;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .counter-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .counter {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .counter-item {
+            padding: 1.5rem;
+            border-radius: 10px;
+            background-color: #f8f9fa;
+            min-width: 200px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .counter-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .counter-label {
+            font-size: 1.1rem;
+            color: #666;
+        }
+        
+        .progress-bar {
+            width: 80%;
+            max-width: 600px;
+            height: 30px;
+            background-color: #e9ecef;
+            border-radius: 15px;
+            margin: 2rem auto;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            border-radius: 15px;
+            width: 35%;
+            transition: width 2s ease;
+        }
+        
+        /* قسم التبرع */
+        .donation-section {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+        }
+        
+        .donation-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .donation-option {
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .donation-option:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--secondary-color);
+        }
+        
+        .donation-option.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(26, 95, 122, 0.05);
+        }
+        
+        .donation-amount {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .donation-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .custom-donation {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+        
+        .custom-donation input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .payment-method {
+            background-color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-method:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(26, 95, 122, 0.05);
+        }
+        
+        /* الشفافية */
+        .transparency {
+            padding: 4rem 0;
+            background-color: #f8f9fa;
+        }
+        
+        .transparency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .transparency-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .transparency-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .transparency-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        /* الفوتر */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            color: var(--accent-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* التجاوب مع الجوال */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .counter {
+                flex-direction: column;
+            }
+            
+            .counter-item {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .donation-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-hands-helping"></i>
+                <span>يد العون</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">عن الكارثة</a></li>
+                    <li><a href="#donate">التبرع</a></li>
+                    <li><a href="#transparency">الشفافية</a></li>
+                    <li><a href="#updates">آخر التحديثات</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>فيضانات القصر الكبير: نداء عاجل للمساعدة</h1>
+            <p>تشهد منطقة القصر الكبير فيضانات هي الأسوأ منذ عقود. آلاف العائلات بلا مأوى وتحتاج إلى مساعدتكم العاجلة. تبرعكم اليوم سينقذ أرواحاً.</p>
+            <a href="#donate" class="cta-button">تبرع الآن</a>
+        </div>
+    </section>
+
+    <!-- عداد التبرعات -->
+    <section class="donation-counter">
+        <div class="container">
+            <h2 class="counter-title">حصيلة التبرعات حتى الآن</h2>
+            <div class="counter">
+                <div class="counter-item">
+                    <div class="counter-number" id="totalDonations">1,245,000</div>
+                    <div class="counter-label">درهم مغربي</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-number" id="totalDonors">2,847</div>
+                    <div class="counter-label">متبرع</div>
+                </div>
+                <div class="counter-item">
+                    <div class="counter-number" id="familiesHelped">450</div>
+                    <div class="counter-label">عائلة مستفيدة</div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+            <p style="color: #666; margin-top: 1rem;">الهدف: 3,500,000 درهم</p>
+        </div>
+    </section>
+
+    <!-- قسم التبرع -->
+    <section class="donation-section" id="donate">
+        <div class="container">
+            <h2 class="section-title">اختر مبلغ التبرع</h2>
+            <div class="donation-options">
+                <div class="donation-option" data-amount="100">
+                    <div class="donation-amount">100 درهم</div>
+                    <div class="donation-description">توفير سلة غذائية لعائلة لمدة أسبوع</div>
+                    <button class="cta-button" style="padding: 10px 20px; font-size: 1rem;">اختر هذا المبلغ</button>
+                </div>
+                <div class="donation-option" data-amount="250">
+                    <div class="donation-amount">250 درهم</div>
+                    <div class="donation-description">توفير بطاطين وملابس لعائلة</div>
+                    <button class="cta-button" style="padding: 10px 20px; font-size: 1rem;">اختر هذا المبلغ</button>
+                </div>
+                <div class="donation-option" data-amount="500">
+                    <div class="donation-amount">500 درهم</div>
+                    <div class="donation-description">المساعدة في إصلاح مأوى لعائلة</div>
+                    <button class="cta-button" style="padding: 10px 20px; font-size: 1rem;">اختر هذا المبلغ</button>
+                </div>
+                <div class="donation-option" data-amount="1000">
+                    <div class="donation-amount">1000 درهم</div>
+                    <div class="donation-description">دعم عائلة كاملة لمدة شهر</div>
+                    <button class="cta-button" style="padding: 10px 20px; font-size: 1rem;">اختر هذا المبلغ</button>
+                </div>
+            </div>
+            
+            <div class="custom-donation">
+                <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--primary-color);">أو حدد مبلغاً آخر</h3>
+                <input type="number" id="customAmount" placeholder="أدخل المبلغ بالدراهم المغربية" min="10">
+                <button class="cta-button" style="width: 100%;" id="customDonateBtn">تبرع بالمبلغ المحدد</button>
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--primary-color);">طرق الدفع المتاحة</h3>
+                <div class="payment-methods">
+                    <div class="payment-method">بطاقة ائتمان/مدى</div>
+                    <div class="payment-method">PayPal</div>
+                    <div class="payment-method">تحويل بنكي</div>
+                    <div class="payment-method">محفظة إلكترونية</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الشفافية -->
+    <section class="transparency" id="transparency">
+        <div class="container">
+            <h2 class="section-title">شفافية واستخدام التبرعات</h2>
+            <div class="transparency-grid">
+                <div class="transparency-card">
+                    <i class="fas fa-utensils"></i>
+                    <h3>مساعدات غذائية</h3>
+                    <p>توفير سلال غذائية تحتوي على مواد أساسية لعائلات المتضررين</p>
+                </div>
+                <div class="transparency-card">
+                    <i class="fas fa-home"></i>
+                    <h3>المأوى والإيواء</h3>
+                    <p>تأمين مأوى مؤقت وإصلاح المنازل المتضررة جزئياً</p>
+                </div>
+                <div class="transparency-card">
+                    <i class="fas fa-medkit"></i>
+                    <h3>الرعاية الصحية</h3>
+                    <p>توفير الرعاية الطبية الأساسية والأدوية</p>
+                </div>
+                <div class="transparency-card">
+                    <i class="fas fa-tint"></i>
+                    <h3>مياه نظيفة</h3>
+                    <p>تأمين مياه صالحة للشرب لمنع انتشار الأمراض</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>عن الحملة</h3>
+                    <p>حملة إغاثة عاجلة لدعم متضرري فيضانات القصر الكبير في المغرب. نعمل مع جمعيات محلية معتمدة لتوصيل المساعدات للمحتاجين.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">عن الكارثة</a></li>
+                        <li><a href="#donate">التبرع</a></li>
+                        <li><a href="#transparency">الشفافية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>اتصل بنا</h3>
+                    <ul>
+                        <li><i class="fas fa-phone" style="margin-left: 8px;"></i> 212-XXXX-XXXX</li>
+                        <li><i class="fas fa-envelope" style="margin-left: 8px;"></i> info@aloun.org</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-left: 8px;"></i> المغرب</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>تابعنا</h3>
+                    <div style="display: flex; gap: 15px; margin-top: 1rem;">
+                        <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 حملة إغاثة فيضانات القصر الكبير. جميع الحقوق محفوظة.</p>
+                <p style="margin-top: 10px;">التبرعات معفاة من الضرائب حسب القانون المغربي</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // تفاعلية اختيار مبلغ التبرع
+        document.querySelectorAll('.donation-option').forEach(option => {
+            option.addEventListener('click', function() {
+                // إزالة التحديد من جميع الخيارات
+                document.querySelectorAll('.donation-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // تحديد الخيار المختار
+                this.classList.add('selected');
+                
+                // تعيين قيمة المبلغ المختار في حقل الإدخال
+                const amount = this.getAttribute('data-amount');
+                document.getElementById('customAmount').value = amount;
+            });
+        });
+        
+        // زر التبرع بالمبلغ المخصص
+        document.getElementById('customDonateBtn').addEventListener('click', function() {
+            const amount = document.getElementById('customAmount').value;
+            if (!amount || amount < 10) {
+                alert('الرجاء إدخال مبلغ صحيح (10 دراهم على الأقل)');
+                return;
+            }
+            
+            // هنا نضيف منطق الدفع الفعلي (بطاقات، PayPal، إلخ)
+            alert(`شكراً لتبرعك البالغ ${amount} درهم! ستتم إعادة توجيهك إلى صفحة الدفع.`);
+            
+            // في الواقع الفعلي، هنا نوجه المستخدم إلى صفحة الدفع
+            // window.location.href = "payment-page.html?amount=" + amount;
+        });
+        
+        // محاكاة زيادة عداد التبرعات (في الموقع الفعلي، تأتي البيانات من قاعدة البيانات)
+        function animateCounter(elementId, targetValue) {
+            const element = document.getElementById(elementId);
+            let currentValue = parseInt(element.innerText.replace(/,/g, ''));
+            const increment = Math.ceil(targetValue / 100);
+            
+            const timer = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= targetValue) {
+                    currentValue = targetValue;
+                    clearInterval(timer);
+                }
+                element.innerText = currentValue.toLocaleString();
+            }, 20);
+        }
+        
+        // محاكاة شريط التقدم
+        function animateProgressBar() {
+            const progressBar = document.getElementById('progressBar');
+            const targetWidth = 35; // نسبة الإنجاز
+            let currentWidth = 0;
+            
+            const progressInterval = setInterval(() => {
+                currentWidth += 0.5;
+                if (currentWidth >= targetWidth) {
+                    currentWidth = targetWidth;
+                    clearInterval(progressInterval);
+                }
+                progressBar.style.width = currentWidth + '%';
+            }, 20);
+        }
+        
+        // تشغيل الرسوم المتحركة عند تحميل الصفحة
+        window.addEventListener('load', function() {
+            // تحريك العدادات
+            animateCounter('totalDonations', 1245000);
+            animateCounter('totalDonors', 2847);
+            animateCounter('familiesHelped', 450);
+            
+            // تحريك شريط التقدم
+            animateProgressBar();
+            
+            // محاكاة تحديث التبرعات الجديدة بشكل دوري (في الواقع الفعلي، تأتي البيانات من الخادم)
+            setInterval(() => {
+                const donationsElement = document.getElementById('totalDonations');
+                const donorsElement = document.getElementById('totalDonors');
+                
+                let currentDonations = parseInt(donationsElement.innerText.replace(/,/g, ''));
+                let currentDonors = parseInt(donorsElement.innerText.replace(/,/g, ''));
+                
+                // إضافة تبرعات عشوائية لمحاكاة التبرعات الحقيقية
+                const randomDonation = Math.floor(Math.random() * 1000) + 100;
+                const randomDonor = Math.floor(Math.random() * 5) + 1;
+                
+                donationsElement.innerText = (currentDonations + randomDonation).toLocaleString();
+                donorsElement.innerText = (currentDonors + randomDonor).toLocaleString();
+            }, 10000); // كل 10 ثوان
+        });
+        
+        // قائمة الجوال
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+    </script>
+</body>
+</html>
